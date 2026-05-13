@@ -1,0 +1,120 @@
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Most Favourite Teacher Vote 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#e8614a;--rose-light:#f28c79;--gold:#c9963a;--gold-light:#e8c06a;--cream:#fdf6ee;--warm:#f5ece0;--brown:#4a3728;--brown-light:#7a5c48;--green:#4a7c59;--blue:#3a6b8a;--purple:#6b4a7a;--teal:#3a7c7a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);font-family:'DM Sans',sans-serif;min-height:100vh}
+.header{background:var(--brown);padding:2rem 1.5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,97,74,.15) 0%,rgba(201,150,58,.15) 100%)}
+.header-inner{position:relative;z-index:1}
+.header-tag{display:inline-block;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(201,150,58,.4);padding:.3rem .8rem;border-radius:20px;margin-bottom:.8rem}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,3rem);font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:.4rem}
+h1 span{color:var(--gold-light)}
+.header-sub{font-size:.8rem;color:rgba(253,246,238,.6);letter-spacing:.1em}
+.round-bar{background:var(--warm);padding:1rem 1.5rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid rgba(74,55,40,.1);overflow-x:auto}
+.round-step{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.round-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;border:2px solid rgba(74,55,40,.2);color:rgba(74,55,40,.4);transition:all .3s;flex-shrink:0}
+.round-dot.active{background:var(--rose);border-color:var(--rose);color:white;box-shadow:0 0 0 4px rgba(232,97,74,.2)}
+.round-dot.done{background:var(--green);border-color:var(--green);color:white}
+.round-label{font-size:.7rem;color:var(--brown-light);white-space:nowrap}
+.round-label.active{color:var(--rose);font-weight:600}
+.round-connector{flex:1;height:2px;background:rgba(74,55,40,.1);min-width:20px;flex-shrink:0}
+.main{padding:1.5rem;max-width:700px;margin:0 auto}
+.round-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--brown);margin-bottom:.3rem}
+.round-desc{font-size:.8rem;color:var(--brown-light);margin-bottom:.5rem}
+.select-info{display:inline-flex;align-items:center;gap:.4rem;background:rgba(232,97,74,.08);border:1px solid rgba(232,97,74,.2);border-radius:20px;padding:.3rem .8rem;font-size:.75rem;color:var(--rose);font-weight:500;margin-bottom:1.5rem}
+.select-count{background:var(--rose);color:white;border-radius:10px;padding:.1rem .5rem;font-size:.7rem;font-weight:600}
+.branch-section{margin-bottom:1.5rem}
+.branch-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-light);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.branch-label::after{content:'';flex:1;height:1px;background:rgba(74,55,40,.1)}
+.teachers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem}
+.teacher-card{background:white;border-radius:16px;padding:1rem .8rem;text-align:center;cursor:pointer;border:2px solid transparent;transition:all .25s cubic-bezier(.17,.67,.3,1.3);box-shadow:0 2px 8px rgba(74,55,40,.06);position:relative;overflow:hidden}
+.teacher-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(74,55,40,.12);border-color:rgba(232,97,74,.3)}
+.teacher-card.selected{border-color:var(--rose);background:linear-gradient(135deg,rgba(232,97,74,.05) 0%,rgba(201,150,58,.05) 100%);box-shadow:0 4px 16px rgba(232,97,74,.2);transform:translateY(-2px)}
+.teacher-card.selected::after{content:'✓';position:absolute;top:8px;right:8px;width:20px;height:20px;background:var(--rose);color:white;border-radius:50%;font-size:.65rem;display:flex;align-items:center;justify-content:center;line-height:20px}
+.teacher-avatar{width:64px;height:64px;border-radius:50%;margin:0 auto .6rem;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:white;overflow:hidden;flex-shrink:0}
+.teacher-avatar img{width:100%;height:100%;object-fit:cover}
+.teacher-name{font-size:.8rem;font-weight:600;color:var(--brown);line-height:1.2}
+.teacher-branch{font-size:.65rem;color:var(--brown-light);margin-top:.2rem;opacity:.7}
+.submit-area{position:sticky;bottom:0;background:linear-gradient(to top,var(--cream) 80%,transparent);padding:1.5rem 0 1rem;margin-top:1rem}
+.submit-btn{width:100%;padding:1rem;background:var(--brown);color:var(--cream);border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;letter-spacing:.05em;position:relative;overflow:hidden}
+.submit-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--rose) 0%,var(--gold) 100%);opacity:0;transition:opacity .3s}
+.submit-btn:hover::before{opacity:1}
+.submit-btn span{position:relative;z-index:1}
+.submit-btn:disabled{opacity:.4;cursor:not-allowed}
+.submit-btn:disabled::before{opacity:0!important}
+.results-screen{display:none;padding:1.5rem;max-width:700px;margin:0 auto}
+.results-screen.show{display:block}
+.result-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--brown);margin-bottom:.3rem}
+.result-sub{font-size:.8rem;color:var(--brown-light);margin-bottom:1.5rem}
+.winners-list{margin-bottom:2rem}
+.winner-card{background:white;border-radius:16px;padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;margin-bottom:.8rem;box-shadow:0 2px 12px rgba(74,55,40,.08);border-left:4px solid var(--gold);animation:slideIn .4s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+.winner-num{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--gold);min-width:32px}
+.winner-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:white;flex-shrink:0;overflow:hidden}
+.winner-avatar img{width:100%;height:100%;object-fit:cover}
+.winner-info{flex:1}
+.winner-name{font-weight:600;color:var(--brown);font-size:.95rem}
+.winner-branch{font-size:.7rem;color:var(--brown-light);margin-top:.1rem}
+.winner-round{font-size:.65rem;background:rgba(201,150,58,.1);color:var(--gold);border-radius:10px;padding:.2rem .6rem;font-weight:600}
+.next-btn{width:100%;padding:1rem;background:linear-gradient(135deg,var(--rose) 0%,var(--gold) 100%);color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;letter-spacing:.05em;transition:all .2s;box-shadow:0 4px 16px rgba(232,97,74,.3)}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,97,74,.4)}
+.final-screen{display:none;padding:2rem 1.5rem;max-width:700px;margin:0 auto;text-align:center}
+.final-screen.show{display:block}
+.trophy{font-size:4rem;margin-bottom:1rem;animation:bounce 1s ease infinite alternate}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.final-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--brown);margin-bottom:.5rem}
+.final-sub{font-size:.85rem;color:var(--brown-light);margin-bottom:2rem}
+.all-winners{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-bottom:2rem}
+.all-winner-card{background:white;border-radius:16px;padding:1.2rem .8rem;text-align:center;box-shadow:0 4px 16px rgba(74,55,40,.08);animation:popIn .5s cubic-bezier(.17,.67,.3,1.5) both}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.all-winner-round{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem}
+.all-winner-avatar{width:56px;height:56px;border-radius:50%;margin:0 auto .5rem;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:white;overflow:hidden}
+.all-winner-avatar img{width:100%;height:100%;object-fit:cover}
+.all-winner-name{font-weight:600;color:var(--brown);font-size:.85rem}
+.all-winner-branch{font-size:.65rem;color:var(--brown-light);margin-top:.2rem}
+.restart-btn{padding:.8rem 2rem;background:var(--brown);color:var(--cream);border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s}
+.restart-btn:hover{background:var(--rose)}
+.confetti-piece{position:fixed;width:8px;height:8px;top:-10px;animation:fall linear both;pointer-events:none;z-index:999;border-radius:2px}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(540deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="header"><div class="header-inner"><div class="header-tag">✦ Parent Voting 2026 ✦</div><h1>Most Favourite<br><span>Teacher Award</span></h1><p class="header-sub">Vote for your favourite teachers — 4 Rounds</p></div></div>
+<div class="round-bar" id="roundBar"></div>
+<div class="main" id="votingScreen">
+<div style="margin-bottom:1.2rem"><div class="round-title" id="roundTitle">Round 1</div><div class="round-desc" id="roundDesc">Select your 2 favourite teachers</div><div class="select-info">Choose <span class="select-count" id="selectCount">0 / 2</span> teachers</div></div>
+<div id="teachersContainer"></div>
+<div class="submit-area"><button class="submit-btn" id="submitBtn" disabled onclick="submitRound()"><span id="submitBtnText">Select 2 teachers to continue →</span></button></div>
+</div>
+<div class="results-screen" id="resultsScreen"><div class="result-title" id="resultTitle">Round 1 Results</div><div class="result-sub" id="resultSub">This round's winners:</div><div class="winners-list" id="winnersList"></div><button class="next-btn" id="nextBtn" onclick="nextRound()">Continue to Round 2 →</button></div>
+<div class="final-screen" id="finalScreen"><div class="trophy">🏆</div><div class="final-title">All Winners!</div><div class="final-sub">Congratulations to all our wonderful teachers</div><div class="all-winners" id="allWinners"></div><button class="restart-btn" onclick="restart()">↺ Start Over</button></div>
+<script>
+const TEACHERS=[{id:1,name:"Chan",branch:"18P",initials:"CH"},{id:2,name:"Lim",branch:"18P",initials:"LM"},{id:3,name:"Pei Pei",branch:"18P",initials:"PP"},{id:4,name:"Guan",branch:"18P",initials:"GN"},{id:5,name:"Tian Tian",branch:"18P",initials:"TT"},{id:6,name:"Mei",branch:"20S",initials:"ME"},{id:7,name:"Tham",branch:"20S",initials:"TH"},{id:8,name:"Zee",branch:"20S",initials:"ZE"},{id:9,name:"Ling",branch:"35A",initials:"LG"},{id:10,name:"Teh",branch:"35A",initials:"TE"},{id:11,name:"Yann",branch:"35A",initials:"YN"},{id:12,name:"Niwa",branch:"35A",initials:"NW"},{id:13,name:"Vanitha",branch:"35A",initials:"VN"},{id:14,name:"Coach Law",branch:"Tutor",initials:"CL"},{id:15,name:"Cikgu Law",branch:"Tutor",initials:"CW"},{id:16,name:"Mr Ooi",branch:"Tutor",initials:"OO"},{id:17,name:"Lee",branch:"Tutor",initials:"LE"},{id:18,name:"Komatha",branch:"All",initials:"KM"},{id:19,name:"Lily",branch:"All",initials:"LY"}];
+const BRANCH_COLORS={"18P":"#e8614a","20S":"#3a6b8a","35A":"#4a7c59","Tutor":"#6b4a7a","All":"#c9963a"};
+const ROUND_NAMES=["Round 1","Round 2","Round 3","Round 4"];
+const SELECT_PER_ROUND=2;
+let currentRound=0,eliminatedIds=new Set(),selectedIds=new Set(),allWinnersData=[];
+function init(){renderRoundBar();renderTeachers()}
+function renderRoundBar(){const bar=document.getElementById('roundBar');bar.innerHTML='';ROUND_NAMES.forEach((name,i)=>{const step=document.createElement('div');step.className='round-step';const dot=document.createElement('div');dot.className='round-dot'+(i===currentRound?' active':i<currentRound?' done':'');dot.textContent=i<currentRound?'✓':(i+1);const label=document.createElement('div');label.className='round-label'+(i===currentRound?' active':'');label.textContent=name;step.appendChild(dot);step.appendChild(label);bar.appendChild(step);if(i<ROUND_NAMES.length-1){const conn=document.createElement('div');conn.className='round-connector';bar.appendChild(conn)}})}
+function getAvailableTeachers(){return TEACHERS.filter(t=>!eliminatedIds.has(t.id))}
+function renderTeachers(){document.getElementById('roundTitle').textContent=ROUND_NAMES[currentRound];document.getElementById('roundDesc').textContent=`Select your ${SELECT_PER_ROUND} favourite teachers for this round`;document.getElementById('selectCount').textContent=`0 / ${SELECT_PER_ROUND}`;const container=document.getElementById('teachersContainer');container.innerHTML='';const available=getAvailableTeachers();const branchOrder=['18P','20S','35A','Tutor','All'];const branches=[...new Set(available.map(t=>t.branch))].sort((a,b)=>branchOrder.indexOf(a)-branchOrder.indexOf(b));branches.forEach(branch=>{const teachers=available.filter(t=>t.branch===branch);const section=document.createElement('div');section.className='branch-section';const branchNames={'18P':'18P Branch','20S':'20S Branch','35A':'35A Branch','Tutor':'Tutor Branch','All':'All Branches'};section.innerHTML=`<div class="branch-label">${branchNames[branch]||branch}</div>`;const grid=document.createElement('div');grid.className='teachers-grid';teachers.forEach(t=>{const card=document.createElement('div');card.className='teacher-card';card.id='card-'+t.id;card.onclick=()=>toggleTeacher(t.id);const color=BRANCH_COLORS[t.branch]||'#4a3728';card.innerHTML=`<div class="teacher-avatar" style="background:${color}">${t.photo?`<img src="${t.photo}" alt="${t.name}">`:t.initials}</div><div class="teacher-name">${t.name}</div><div class="teacher-branch">${t.branch==='All'?'All Branches':t.branch+' Branch'}</div>`;grid.appendChild(card)});section.appendChild(grid);container.appendChild(section)});selectedIds.clear();updateSubmitBtn()}
+function toggleTeacher(id){if(selectedIds.has(id)){selectedIds.delete(id);document.getElementById('card-'+id).classList.remove('selected')}else{if(selectedIds.size>=SELECT_PER_ROUND)return;selectedIds.add(id);document.getElementById('card-'+id).classList.add('selected')}updateSubmitBtn()}
+function updateSubmitBtn(){const btn=document.getElementById('submitBtn');const count=selectedIds.size;document.getElementById('selectCount').textContent=`${count} / ${SELECT_PER_ROUND}`;if(count===SELECT_PER_ROUND){btn.disabled=false;document.getElementById('submitBtnText').textContent=`Submit Round ${currentRound+1} Votes →`}else{btn.disabled=true;document.getElementById('submitBtnText').textContent=`Select ${SELECT_PER_ROUND-count} more teacher${SELECT_PER_ROUND-count>1?'s':''} to continue`}}
+function submitRound(){const winners=TEACHERS.filter(t=>selectedIds.has(t.id));allWinnersData.push({round:currentRound,winners});selectedIds.forEach(id=>eliminatedIds.add(id));showRoundResults(winners);launchConfetti()}
+function showRoundResults(winners){document.getElementById('votingScreen').style.display='none';const rs=document.getElementById('resultsScreen');rs.classList.add('show');document.getElementById('resultTitle').textContent=`${ROUND_NAMES[currentRound]} Winners! 🎉`;document.getElementById('resultSub').textContent=`Congratulations to this round's top picks:`;const list=document.getElementById('winnersList');list.innerHTML='';winners.forEach((w,i)=>{const color=BRANCH_COLORS[w.branch]||'#4a3728';const card=document.createElement('div');card.className='winner-card';card.style.animationDelay=i*0.15+'s';card.innerHTML=`<div class="winner-num">${i+1}</div><div class="winner-avatar" style="background:${color}">${w.photo?`<img src="${w.photo}" alt="${w.name}">`:w.initials}</div><div class="winner-info"><div class="winner-name">${w.name}</div><div class="winner-branch">${w.branch==='All'?'All Branches':w.branch+' Branch'}</div></div><div class="winner-round">${ROUND_NAMES[currentRound]}</div>`;list.appendChild(card)});const nextBtn=document.getElementById('nextBtn');const isLast=currentRound===ROUND_NAMES.length-1;nextBtn.textContent=isLast?'🏆 See All Winners!':`Continue to ${ROUND_NAMES[currentRound+1]} →`}
+function nextRound(){const isLast=currentRound===ROUND_NAMES.length-1;document.getElementById('resultsScreen').classList.remove('show');if(isLast){showFinalScreen()}else{currentRound++;document.getElementById('votingScreen').style.display='block';renderRoundBar();renderTeachers();window.scrollTo(0,0)}}
+function showFinalScreen(){const fs=document.getElementById('finalScreen');fs.classList.add('show');const grid=document.getElementById('allWinners');grid.innerHTML='';allWinnersData.forEach((rd,ri)=>{rd.winners.forEach((w,wi)=>{const color=BRANCH_COLORS[w.branch]||'#4a3728';const card=document.createElement('div');card.className='all-winner-card';card.style.animationDelay=(ri*2+wi)*0.12+'s';card.innerHTML=`<div class="all-winner-round">${ROUND_NAMES[rd.round]}</div><div class="all-winner-avatar" style="background:${color}">${w.photo?`<img src="${w.photo}" alt="${w.name}">`:w.initials}</div><div class="all-winner-name">${w.name}</div><div class="all-winner-branch">${w.branch==='All'?'All Branches':w.branch}</div>`;grid.appendChild(card)})});launchConfetti(80)}
+function restart(){currentRound=0;eliminatedIds=new Set();selectedIds=new Set();allWinnersData=[];document.getElementById('finalScreen').classList.remove('show');document.getElementById('votingScreen').style.display='block';renderRoundBar();renderTeachers();window.scrollTo(0,0)}
+function launchConfetti(count=50){const colors=['#e8614a','#c9963a','#4a7c59','#3a6b8a','#6b4a7a','#f5ece0'];for(let i=0;i<count;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.left=Math.random()*100+'vw';el.style.background=colors[Math.floor(Math.random()*colors.length)];el.style.width=(5+Math.random()*8)+'px';el.style.height=(5+Math.random()*8)+'px';el.style.borderRadius=Math.random()>.5?'50%':'2px';el.style.animationDuration=(1.5+Math.random()*2.5)+'s';el.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(el);el.addEventListener('animationend',()=>el.remove())}}
+init();
+</script>
+</body>
+</html>
+
+
+粘贴到​​​​​​​​​​​​​​​​
